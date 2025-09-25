@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>现代化待办事项</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1><i class="fas fa-check-circle"></i> 我的待办事项</h1>
+            <p class="subtitle">高效管理你的日常任务</p>
+        </header>
+
+        <div class="add-task-section">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="添加新任务..." maxlength="100">
+                <div class="task-options">
+                    <input type="date" id="dueDateInput" class="date-input" title="设置截止日期">
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="normal">普通</option>
+                        <option value="high">高优先级</option>
+                        <option value="low">低优先级</option>
+                    </select>
+                    <select id="categorySelect" class="category-select">
+                        <option value="personal">个人</option>
+                        <option value="work">工作</option>
+                        <option value="study">学习</option>
+                        <option value="life">生活</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                <button id="addBtn" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="tasks-section">
+            <div class="task-stats">
+                <span class="stat">
+                    <i class="fas fa-list"></i>
+                    总计: <span id="totalTasks">0</span>
+                </span>
+                <span class="stat">
+                    <i class="fas fa-check"></i>
+                    已完成: <span id="completedTasks">0</span>
+                </span>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">全部</button>
+                <button class="filter-btn" data-filter="pending">待完成</button>
+                <button class="filter-btn" data-filter="completed">已完成</button>
+                <button class="filter-btn" data-filter="overdue">已过期</button>
+            </div>
+
+            <div class="sort-controls">
+                <label>排序：</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="created">创建时间</option>
+                    <option value="dueDate">截止日期</option>
+                    <option value="priority">优先级</option>
+                    <option value="category">分类</option>
+                    <option value="alphabetic">字母顺序</option>
+                </select>
+                <button id="sortOrderBtn" class="sort-order-btn" title="切换排序顺序">
+                    <i class="fas fa-sort-amount-down"></i>
+                </button>
+            </div>
+
+            <ul id="taskList" class="task-list">
+                <!-- 任务项将通过JavaScript动态添加 -->
+            </ul>
+
+            <div class="empty-state" id="emptyState">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>暂无任务</h3>
+                <p>添加你的第一个任务开始使用吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
